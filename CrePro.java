@@ -7,14 +7,15 @@ public class CrePro {
     public static Process new_process(String owner , Scanner sc)
     {
         int pid = gen_pid();
-        System.out.println("Enter Process Name: ");
+        System.out.print("Enter Process Name: ");
         String name = sc.nextLine();
         State s = State.ready;        
         int t = -1;
         while(t < 0)
         {
-            System.out.println("Enter time: ");
+            System.out.print("Enter time: ");
             t = sc.nextInt();
+            sc.nextLine();
         }
         
         Process p = new Process(pid , 0 , t , s , name , owner);
@@ -22,6 +23,22 @@ public class CrePro {
         pidl.add(pid);
         return p;
         
+    }
+
+    public static Process shortNewProcess(String owner , String name , int time , Scanner sc)
+    {
+        if(time < 0)
+        {
+            System.out.println("Error: Command not recongnized");
+            return null;
+        }
+        int pid = gen_pid();
+        State s = State.ready;        
+        int t = time;
+        Process p = new Process(pid , 0 , t , s , name , owner);
+        ProcessHistory.proc_entry(p);
+        pidl.add(pid);
+        return p;
     }
     public static String getState(Process p)
     {

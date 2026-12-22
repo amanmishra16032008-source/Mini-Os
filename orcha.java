@@ -2,8 +2,11 @@ import java.util.*;
 public class orcha {
     String comm;
     Map<String , Integer> map = new HashMap<>();
+    static long start;
     public orcha() 
     {
+        start = System.currentTimeMillis();
+        Clock.ptime = System.currentTimeMillis();
         Block.Bflags.add("-u");
         Block.Bflags.add("-l");
         map.put("whoami" , 1);
@@ -12,6 +15,8 @@ public class orcha {
         map.put("ps" , 4);
         map.put("kill" , 5);
         map.put("help" , 6);
+        map.put("history" , 7);
+        map.put("uptime" , 8);
     }
     public void parse_comm(String comm)
     {
@@ -25,6 +30,15 @@ public class orcha {
         String category = work.get(0);
         
         int num = map.get(category);
+
+
+        String temp = "";
+        for(int i = 0 ; i < work.size() ; i++) 
+        {
+                temp += work.get(i);
+                temp += " ";
+        }
+        CommandHistory.chistory.add(temp);
         if(num == 1)
         {
             String ans;
@@ -35,9 +49,20 @@ public class orcha {
         if(num == 2)
         {
             Scanner sc = MiniOs.sc;
-            Process p = CrePro.new_process(user , sc);
+            if(work.size() > 3)
+            {
+                System.out.println("Error: command not recongnized");
+                return;
+            }
+            if(work.size() > 1 && !CrePro.possPid(work.get(2)))
+            {
+                System.out.println("Error: command not recongnized");
+                return;
+            }
+            Process p;
+            if(work.size() == 1) p = CrePro.new_process(user , sc);
+            else p = CrePro.shortNewProcess(user , work.get(1) , Integer.parseInt(work.get(2)) , sc);
             System.out.println("Process created with pid: " + p.pid);
-            
             return;
         }
         if(num == 3)
@@ -95,6 +120,30 @@ public class orcha {
                 return;
             }
             Help.help();
+            return;
+        }
+
+        if(num == 7)
+        {
+            List<String> h = CommandHistory.chistory;
+            for(int i = 0 ; i < h.size() ; i++)
+            {
+                System.out.println((i + 1) + ":" + h.get(i));
+            }
+            return;
+        }
+
+        if(num == 8)
+        {
+            long uptime = System.currentTimeMillis();
+            long time = uptime - start;
+            long hour = time/3600000;
+            time -= hour * 3600000;
+            long minute = time /60000;
+            time -= minute * 60000;
+            long second = time /1000;
+            
+            System.out.println(hour + " : " + minute + " : " + second);
             return;
         }
 
