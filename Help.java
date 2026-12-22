@@ -22,6 +22,10 @@ public class Help {
         String block = """
                         block : To block a process with a process id number pid
                         called as 'block pid'
+
+                        flags:
+                        -u : for unblocking a process
+                        -l : list all the blocked process
                     """;
         String ps = """
                         ps : To list all the  process on the system
